@@ -1,0 +1,21 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0d1b3e"/>
+  <circle cx="1080" cy="120" r="380" fill="rgba(0,106,255,0.10)"/>
+  <circle cx="200" cy="560" r="200" fill="rgba(0,194,255,0.06)"/>
+
+  <!-- Brand mark -->
+  <rect x="80" y="80" width="68" height="68" fill="#006aff"/>
+  <text x="114" y="130" font-family="'Segoe UI','Arial',sans-serif" font-weight="800" font-size="38" fill="white" text-anchor="middle">N</text>
+
+  <!-- NUROS AI wordmark -->
+  <text x="80" y="310" font-family="'Segoe UI','Arial',sans-serif" font-weight="800" font-size="88" fill="white" letter-spacing="-2">NUROS AI</text>
+
+  <!-- Tagline -->
+  <text x="80" y="390" font-family="'Segoe UI','Arial',sans-serif" font-weight="400" font-size="34" fill="rgba(255,255,255,0.60)">Software, AI, and Growth Systems</text>
+
+  <!-- Accent bar -->
+  <rect x="80" y="432" width="240" height="4" fill="#006aff"/>
+
+  <!-- Supporting line -->
+  <text x="80" y="500" font-family="'Segoe UI','Arial',sans-serif" font-size="26" fill="rgba(255,255,255,0.38)" letter-spacing="3">NUROSAI.IN</text>
+</svg>

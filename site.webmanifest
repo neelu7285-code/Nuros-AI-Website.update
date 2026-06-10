@@ -1,0 +1,9 @@
+{
+  "name": "NUROS AI",
+  "short_name": "NUROS AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d1b3e",
+  "description": "Software, AI, and growth systems for ambitious businesses."
+}
