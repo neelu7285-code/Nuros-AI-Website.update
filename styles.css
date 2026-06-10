@@ -1471,3 +1471,170 @@ textarea.is-invalid {
 .section-dark .field-group .field-label {
   color: var(--color-text-tertiary);
 }
+
+/* =====================================================
+   PREMIUM MOTION LAYER — visual support styles
+   ===================================================== */
+
+/* Hero neural particle canvas sits between bg blob and content */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hero text/visual receive JS parallax transforms */
+.hero-text,
+.hero-visual svg {
+  will-change: transform;
+}
+
+/* Scroll-aware navbar */
+.site-header {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 30px rgba(13, 27, 62, 0.07);
+}
+
+/* Nav link underline slide */
+.nav-links > a:not(.button) {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-links > a:not(.button)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-links > a:not(.button):hover {
+  color: var(--color-brand-dark);
+}
+.nav-links > a:not(.button):hover::after {
+  transform: scaleX(1);
+}
+
+/* Button ripple */
+.button {
+  position: relative;
+  overflow: hidden;
+}
+.button-text {
+  overflow: visible;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rippleExpand 0.55s ease-out forwards;
+  pointer-events: none;
+}
+.button-outline .ripple,
+.button-ghost .ripple {
+  background: rgba(0, 106, 255, 0.16);
+}
+@keyframes rippleExpand {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* Ambient cursor glow */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 460px;
+  height: 460px;
+  margin: -230px 0 0 -230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 106, 255, 0.05), transparent 65%);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+/* Ambient drifting blobs in sections */
+.section-subtle,
+.section-dark {
+  position: relative;
+  overflow: hidden;
+}
+.section-subtle::after,
+.section-dark::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.section-subtle::after {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(0, 194, 255, 0.08), transparent 65%);
+  animation: blobDrift 14s ease-in-out infinite alternate;
+}
+.section-dark::after {
+  width: 540px;
+  height: 540px;
+  bottom: -200px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(0, 194, 255, 0.1), transparent 65%);
+  animation: blobDrift 17s ease-in-out infinite alternate;
+}
+@keyframes blobDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, 40px) scale(1.12); }
+}
+.section-subtle > .container,
+.section-dark > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glassmorphism on the dark contact form (sits over drifting blob) */
+.contact-form {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Logo strip micro-interaction */
+.logo-strip span {
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.logo-strip span:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 106, 255, 0.35);
+  color: var(--color-brand-dark);
+}
+
+/* Tab buttons get a touch of glass */
+.tab-button {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Accessibility: kill all motion for users who opt out */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
