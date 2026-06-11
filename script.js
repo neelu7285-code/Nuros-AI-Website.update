@@ -4,28 +4,22 @@ const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').ma
 
 const serviceData = {
   web: {
-    kicker: "Outcome",
-    title: "Fast, focused websites built to actually convert.",
-    description: "Clean, fast websites and web apps designed to work well for your visitors and your team.",
-    tags: ["Next.js", "UX Systems", "SEO", "Core Web Vitals"],
-  },
-  automation: {
-    kicker: "Efficiency",
-    title: "Automations that cut manual work without adding complexity.",
-    description: "Practical workflows and AI-assisted processes that free up your team for the work that matters.",
-    tags: ["n8n", "AI Workflows", "CRM Flows", "Ops Automation"],
+    kicker: "Your storefront",
+    title: "A fast, clean website built to convert visitors into enquiries.",
+    description: "Designed to look professional, load fast, and rank on Google — so the people who find you, trust you.",
+    tags: ["Next.js", "SEO-ready", "Core Web Vitals", "Mobile-first"],
   },
   chat: {
-    kicker: "Responsiveness",
-    title: "Conversations that qualify leads before you pick up the phone.",
-    description: "Website chat and WhatsApp flows that move people toward the next step.",
-    tags: ["WhatsApp", "Chatbots", "Lead Capture", "Support"],
+    kicker: "Your front desk",
+    title: "Answers questions, captures enquiries, and books appointments — even at 2am.",
+    description: "A WhatsApp and website chat assistant that responds instantly, qualifies serious enquiries, and hands them to you ready to close.",
+    tags: ["WhatsApp", "Website Chat", "Lead Capture", "24/7 Replies"],
   },
-  growth: {
-    kicker: "Momentum",
-    title: "Better visibility and conversion from traffic you already have.",
-    description: "Landing pages, search visibility, and conversion flows built on what is already working for you.",
-    tags: ["SEO", "Landing Pages", "Analytics", "CRO"],
+  automation: {
+    kicker: "Your back office",
+    title: "The work you do every day, done automatically.",
+    description: "Follow-ups, invoices, data entry, reports — practical AI workflows that quietly save your team hours every week.",
+    tags: ["n8n", "AI Workflows", "CRM Flows", "Invoicing & Follow-ups"],
   },
 };
 
@@ -319,33 +313,6 @@ document.querySelectorAll('.button-primary').forEach(btn => {
     btn.style.removeProperty('--glow-y');
   });
 });
-
-// --- Cycling hero headline ---
-const cycleWords = ['Your Website.', 'Your Workflows.', 'Your Chatbot.', 'Your Growth.'];
-let cycleIdx = 0;
-const heroCycleEl = document.querySelector('.hero-cycle');
-
-function cycleHeroWord() {
-  if (!heroCycleEl) return;
-  heroCycleEl.style.opacity = '0';
-  heroCycleEl.style.transform = 'translateY(-10px)';
-  setTimeout(() => {
-    cycleIdx = (cycleIdx + 1) % cycleWords.length;
-    heroCycleEl.textContent = cycleWords[cycleIdx];
-    heroCycleEl.style.transition = 'none';
-    heroCycleEl.style.transform = 'translateY(10px)';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      heroCycleEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-      heroCycleEl.style.opacity = '1';
-      heroCycleEl.style.transform = 'translateY(0)';
-    }));
-  }, 280);
-}
-
-if (heroCycleEl && !prefersReducedMotion) {
-  heroCycleEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-  setInterval(cycleHeroWord, 2800);
-}
 
 // --- Continuous service SVG animation loop ---
 function restartActiveServiceAnimation() {
