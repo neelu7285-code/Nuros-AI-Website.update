@@ -1625,6 +1625,42 @@ textarea.is-invalid {
   -webkit-backdrop-filter: blur(6px);
 }
 
+/* Rich tab content — number, name, description fill the tall column */
+.tab-button {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 1.4rem 1.3rem;
+}
+.tab-num {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  opacity: 0.75;
+}
+.tab-name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--color-brand-dark);
+  line-height: 1.2;
+}
+.tab-desc {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+.tab-button.is-active {
+  background: linear-gradient(135deg, rgba(0, 106, 255, 0.06), rgba(255, 255, 255, 0.95));
+}
+.tab-button.is-active .tab-num {
+  opacity: 1;
+}
+
 /* Accessibility: kill all motion for users who opt out */
 @media (prefers-reduced-motion: reduce) {
   *,
